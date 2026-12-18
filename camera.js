@@ -104,7 +104,7 @@ async function startCamera() {
       if (phase !== 'starting') return;
       const count = arSystem.controller.markerDimensions.length;
       if (count !== portraits.length) {
-        fail(`Не удалось загрузить портреты. Вы можете вернуться и выбрать участника в галерее.`);
+        fail(`Не удалось загрузить портреты. Вернитесь и повторите попытку.`);
         return;
       }
       clearTimeout(startupTimer);
@@ -150,7 +150,7 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('unhandledrejection', (event) => {
   if (phase === 'starting') {
     console.error(event.reason);
-    fail('Ошибка запуска распознавания. Вернитесь в галерею или попробуйте ещё раз.');
+    fail('Ошибка запуска распознавания. Вернитесь и попробуйте ещё раз.');
   }
 });
 if (secureCameraError()) { startButton.disabled = true; siteStatus.textContent = secureCameraError(); }
